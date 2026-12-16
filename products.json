@@ -1,0 +1,68 @@
+{
+ "settings": {
+  "phone": "0958206267",
+  "wa": "251958206267",
+  "tg": "+251958206267",
+  "addr": {
+   "en": "Merkato, Addis Ababa, Ethiopia",
+   "am": "መርካቶ፣ አዲስ አበባ፣ ኢትዮጵያ"
+  }
+ },
+ "showSamples": true,
+ "products": [
+  {
+   "id": 2,
+   "s": {
+    "en": "Hope",
+    "am": "ሆፕ"
+   },
+   "t": {
+    "en": "Suede Loafer",
+    "am": "ሱዴ ሎፈር",
+    "kind": "casual"
+   },
+   "c": {
+    "en": "Wheat",
+    "am": "ስንዴ ቀለም",
+    "hex": "#d9b88f"
+   },
+   "price": 3300,
+   "sizes": [
+    39,
+    40,
+    41,
+    42,
+    43
+   ],
+   "img": "loafer.jpg",
+   "sold": false
+  },
+  {
+   "id": 1,
+   "s": {
+    "en": "Hope",
+    "am": "ሆፕ"
+   },
+   "t": {
+    "en": "Classic Boot",
+    "am": "ክላሲክ ቦት",
+    "kind": "boot"
+   },
+   "c": {
+    "en": "Tan",
+    "am": "ቡናማ ቢጂ",
+    "hex": "#c9a272"
+   },
+   "price": 3800,
+   "sizes": [
+    39,
+    40,
+    41,
+    42,
+    43
+   ],
+   "img": "boot.jpg",
+   "sold": false
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Ethiopic',sans-serif;background:#faf6f0;color:#2a1d14;padding:14px;max-width:760px;margin:auto}
+h1{font-size:20px;color:#5c2f12;margin:0 0 6px}h3{color:#8b4a21;margin:20px 0 8px}
+input,select{width:100%;padding:9px;border:1px solid #d9c9b5;border-radius:8px;font:inherit;background:#fff;color:#2a1d14}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;background:#8b4a21;color:#fff;cursor:pointer;font:inherit}
+.btn.s{background:#1fa855}.btn.x{background:#a33;padding:7px 10px}.btn.o{background:#999}
+.card{background:#fff;border:1px solid #e8dccd;border-radius:12px;padding:10px;margin-bottom:10px}
+.row{display:flex;gap:10px;align-items:center}.row img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#eee}
+.m{font-size:13px;color:#7a6a5d}#st{position:sticky;top:0;background:#faf6f0;padding:6px 0;font-weight:600;z-index:3}
+label.c{display:inline-flex;gap:4px;align-items:center;margin-right:8px}label.c input{width:auto}
+</style></head><body><div id="app"></div>
+<script>
+var O="beharubayu-design",RP="hopefashionshoes",API="https://api.github.com/repos/"+O+"/"+RP+"/contents/";
+var COLORS=[["Black","ጥቁር","#1c1a19"],["Brown","ቡናማ","#6b3a1e"],["Tan","ቡናማ ቢጂ","#c9a272"],["Wheat","ስንዴ ቀለም","#d9b88f"],["Burgundy","ጥቁር ቀይ","#5b1a24"],["Dark Brown","ጥቁር ቡናማ","#3d2314"],["Grey","ግራጫ","#8a8a86"],["Olive","ወይራ አረንጓዴ","#5b5a2c"],["Navy","ሰማያዊ","#1f2f4f"]];
+var tok=localStorage.getItem("hfs_tok")||"",D=null,SHA="",NEW={},st="";
+function $(i){return document.getElementById(i)}
+function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";"})}
+function enc(s){return btoa(unescape(encodeURIComponent(s)))}
+function dec(b){return decodeURIComponent(escape(atob(b.replace(/\s/g,""))))}
+function hd(){return {"Authorization":"Bearer "+tok,"Accept":"application/vnd.github+json"}}
+function say(t){st=t;if($("st"))$("st").textContent=t}
+function loginView(){$("app").innerHTML='<h1>Hope Fashion Shoes · Admin</h1><p class="m">Paste your GitHub access token to continue. / የGitHub ቶከንዎን ያስገቡ።</p><input id="tk" type="password" placeholder="github_pat_..." autocomplete="off"><p><label class="c"><input type="checkbox" id="rm"> Remember on this phone / በዚህ ስልክ አስታውስ</label></p><button class="btn" id="go">Login / ግባ</button><p id="st" class="m"></p>';
+$("go").onclick=function(){tok=$("tk").value.trim();if(!tok)return;if($("rm").checked)localStorage.setItem("hfs_tok",tok);load()}}
+function load(){say("Loading… / በመጫን ላይ…");fetch(API+"products.json?ref=main&t="+Date.now(),{headers:hd(),cache:"no-store"}).then(function(r){if(r.status===401||r.status===403)throw new Error("Token rejected. Check token and permissions.");if(r.status===404)throw new Error("products.json not found in the repository.");return r.json()}).then(function(j){SHA=j.sha;D=JSON.parse(dec(j.content));D.products=D.products||[];D.settings=D.settings||{addr:{}};D.settings.addr=D.settings.addr||{};render();say("Loaded ✓")}).catch(function(e){localStorage.removeItem("hfs_tok");loginView();say(e.message)})}
+function render(){var S=D.settings,A=S.addr;
+var h='<div id="st">'+esc(st)+'</div><h1>Hope Fashion Shoes · Admin</h1><div class="row"><button class="btn s" data-a="save">💾 Save / አስቀምጥ</button><button class="btn o" data-a="out">Logout</button></div>';
+h+='<h3>Contact / አድራሻ</h3><div class="g"><input data-s="phone" value="'+esc(S.phone)+'" placeholder="Phone"><input data-s="wa" value="'+esc(S.wa)+'" placeholder="WhatsApp 251…"><input data-s="tg" value="'+esc(S.tg)+'" placeholder="Telegram"><span></span><input data-s="ae" value="'+esc(A.en)+'" placeholder="Address EN"><input data-s="aa" value="'+esc(A.am)+'" placeholder="አድራሻ"></div>';
+h+='<p><label class="c"><input type="checkbox" data-k="samples"'+(D.showSamples!==false?" checked":"")+'> Show 500+ sample models / ምሳሌ ሞዴሎች አሳይ</label></p>';
+h+='<h3>Add shoe / አዲስ ጫማ</h3><div class="card"><div class="g"><input id="n1" placeholder="Name EN (e.g. Hope)"><input id="n2" placeholder="ስም አማርኛ"><input id="t1" placeholder="Type EN (Boot)"><input id="t2" placeholder="አይነት አማርኛ"><select id="tk2"><option>casual</option><option>formal</option><option>boot</option><option>sandal</option></select><select id="cc">'+COLORS.map(function(c,i){return '<option value="'+i+'">'+c[0]+' / '+c[1]+'</option>'}).join("")+'</select><input id="pp" type="number" placeholder="Price ETB / ዋጋ"><input id="ph" type="file" accept="image/*"></div><p>'+[39,40,41,42,43].map(function(z){return '<label class="c"><input type="checkbox" class="sz" value="'+z+'" checked>'+z+'</label>'}).join("")+'</p><button class="btn" data-a="add">＋ Add / ጨምር</button></div>';
+h+='<h3>Shoes / ጫማዎች ('+D.products.length+')</h3>';
+D.products.forEach(function(p,i){h+='<div class="card" data-i="'+i+'"><div class="row"><img src="'+esc(NEW[p.img]?NEW[p.img].prev:p.img)+'" alt=""><div style="flex:1"><b>'+esc(p.s.en+" "+p.t.en+" – "+p.c.en)+'</b><div class="m">'+esc(p.s.am+" "+p.t.am+" – "+p.c.am)+' · '+(p.sizes||[]).join(",")+'</div></div></div><div class="g" style="margin-top:8px"><input data-f="price" type="number" value="'+esc(p.price)+'"><label class="c"><input data-f="sold" type="checkbox"'+(p.sold?" checked":"")+'> Sold out / ተሽጧል</label><input data-f="photo" type="file" accept="image/*"><button class="btn x" data-a="del">🗑 Delete</button></div></div>'});
+$("app").innerHTML=h}
+function img64(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=900,w=im.width,h=im.height,k=Math.min(1,m/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);var u=c.toDataURL("image/jpeg",0.82);cb(u,u.split(",")[1])};im.src=r.result};r.readAsDataURL(file)}
+function newPath(){return "images/p"+Date.now()+Math.floor(Math.random()*1000)+".jpg"}
+document.addEventListener("change",function(e){var t=e.target;if(!D)return;
+if(t.dataset.s){var S=D.settings;var v=t.value;if(t.dataset.s==="ae")S.addr.en=v;else if(t.dataset.s==="aa")S.addr.am=v;else S[t.dataset.s]=v;say("Unsaved changes");return}
+if(t.dataset.k==="samples"){D.showSamples=t.checked;say("Unsaved changes");return}
+var c=t.closest(".card[data-i]");if(!c)return;var p=D.products[+c.dataset.i],f=t.dataset.f;
+if(f==="price")p.price=Math.max(0,+t.value||0);if(f==="sold")p.sold=t.checked;
+if(f==="photo"&&t.files[0]){img64(t.files[0],function(u,b){var pa=newPath();NEW[pa]={b:b,prev:u};p.img=pa;render();say("Unsaved changes")});return}
+say("Unsaved changes")});
+document.addEventListener("click",function(e){var a=e.target.dataset.a;if(!a)return;
+if(a==="out"){localStorage.removeItem("hfs_tok");tok="";D=null;loginView()}
+if(a==="del"){if(!confirm("Delete this shoe? / ይሰረዝ?"))return;D.products.splice(+e.target.closest(".card").dataset.i,1);render();say("Unsaved changes")}
+if(a==="add"){var n1=$("n1").value.trim(),t1=$("t1").value.trim(),pr=+$("pp").value;if(!n1||!t1||!pr){say("Fill name, type and price. / ስም፣ አይነት እና ዋጋ ያስገቡ።");return}
+var c=COLORS[+$("cc").value],sz=[].slice.call(document.querySelectorAll(".sz:checked")).map(function(x){return +x.value}),id=D.products.reduce(function(m,p){return Math.max(m,p.id||0)},0)+1;
+var p={id:id,s:{en:n1,am:$("n2").value.trim()||n1},t:{en:t1,am:$("t2").value.trim()||t1,kind:$("tk2").value},c:{en:c[0],am:c[1],hex:c[2]},price:pr,sizes:sz,img:"",sold:false},fl=$("ph").files[0];
+function fin(){D.products.unshift(p);render();say("Added. Press Save. / ተጨምሯል፣ «አስቀምጥ» ይጫኑ።")}
+if(fl)img64(fl,function(u,b){var pa=newPath();NEW[pa]={b:b,prev:u};p.img=pa;fin()});else fin()}
+if(a==="save")save()});
+function put(path,content,sha,msg){var body={message:msg,content:content,branch:"main"};if(sha)body.sha=sha;return fetch(API+path,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},hd()),body:JSON.stringify(body)}).then(function(r){if(!r.ok)return r.json().then(function(j){throw new Error(j.message||("Error "+r.status))});return r.json()})}
+function save(){say("Saving… / በማስቀመጥ ላይ…");var paths=Object.keys(NEW),chain=Promise.resolve();
+paths.forEach(function(pa){chain=chain.then(function(){return put(pa,NEW[pa].b,null,"Add photo")})});
+chain.then(function(){return put("products.json",enc(JSON.stringify(D,null,1)),SHA,"Update shoes")}).then(function(j){SHA=j.content.sha;NEW={};say("Saved ✓ The website updates in about 1–2 minutes. / ተቀምጧል፤ ድረ ገጹ በ1–2 ደቂቃ ይታደሳል።");render()}).catch(function(e){say("Save failed: "+e.message)})}
+if(tok)load();else loginView();
+</script></body></html>
