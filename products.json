@@ -11,6 +11,33 @@
  "showSamples": true,
  "products": [
   {
+   "id": 3,
+   "s": {
+    "en": "Hope",
+    "am": "ሆፕ"
+   },
+   "t": {
+    "en": "flat",
+    "am": "ፍላት",
+    "kind": "formal"
+   },
+   "c": {
+    "en": "Black",
+    "am": "ጥቁር",
+    "hex": "#1c1a19"
+   },
+   "price": 3400,
+   "sizes": [
+    39,
+    40,
+    41,
+    42,
+    43
+   ],
+   "img": "images/p179801518061936.jpg",
+   "sold": false
+  },
+  {
    "id": 2,
    "s": {
     "en": "Hope",
